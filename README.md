@@ -1,4 +1,4 @@
-# freshjun — Portfolio
+# freshjun : Portfolio
 
 Personal design portfolio of freshjun.
 
