@@ -68,7 +68,7 @@ ol { list-style: none; }
   position: absolute;
   left: var(--side);
   top: calc(24 * var(--u));
-  font-size: max(12px, calc(17 * var(--u)));
+  font-size: max(13px, calc(18 * var(--u)));
   font-style: italic;
   line-height: 1.6;
 }
@@ -76,7 +76,7 @@ ol { list-style: none; }
 .nav a {
   position: absolute;
   top: calc(22 * var(--u));
-  font-size: max(13px, calc(18 * var(--u)));
+  font-size: max(14px, calc(19 * var(--u)));
   line-height: 1.45;
 }
 .nav-work  { left: 66.667%; }   /* 1280 / 1920 — 목차 이름 칸과 같은 선 */
@@ -124,7 +124,7 @@ ol { list-style: none; }
   align-items: center;
   gap: calc(16 * var(--u));
   color: var(--gray);
-  font-size: max(11px, calc(16 * var(--u)));
+  font-size: max(12px, calc(17 * var(--u)));
   line-height: 1.9;
   letter-spacing: -0.05em;
 }
@@ -147,7 +147,7 @@ ol { list-style: none; }
 }
 
 .work-title {
-  font-size: max(21px, calc(30 * var(--u)));
+  font-size: max(22px, calc(31 * var(--u)));
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -172,11 +172,11 @@ ol { list-style: none; }
   transition: opacity 0.2s;
 }
 
-.index .num  { font-size: max(9px, calc(11 * var(--u))); font-weight: 500; color: var(--ink); }
-.index .name { font-size: max(11px, calc(15 * var(--u))); color: var(--ink); }
-.index .name.ko { font-size: max(11.5px, calc(15.5 * var(--u))); }
-.index .cat  { font-size: max(9.5px, calc(13 * var(--u))); font-weight: 300; color: var(--black); white-space: nowrap; }
-.index .date { font-size: max(9px, calc(10 * var(--u))); color: var(--black); text-align: right; padding-left: 12px; }
+.index .num  { font-size: max(10px, calc(12 * var(--u))); font-weight: 500; color: var(--ink); }
+.index .name { font-size: max(12px, calc(16 * var(--u))); color: var(--ink); }
+.index .name.ko { font-size: max(12.5px, calc(16.5 * var(--u))); }
+.index .cat  { font-size: max(10.5px, calc(14 * var(--u))); font-weight: 300; color: var(--black); white-space: nowrap; }
+.index .date { font-size: max(10px, calc(11 * var(--u))); color: var(--black); text-align: right; padding-left: 12px; }
 
 .index:hover a { opacity: 0.35; }
 .index a:hover { opacity: 1; }
@@ -253,7 +253,7 @@ ol { list-style: none; }
   position: absolute;
   left: var(--side);
   bottom: calc(22 * var(--u));
-  font-size: max(9px, calc(11 * var(--u)));
+  font-size: max(10px, calc(12 * var(--u)));
   line-height: 2.2;
   letter-spacing: -0.02em;
   color: var(--gray-light);
@@ -263,7 +263,7 @@ ol { list-style: none; }
   position: absolute;
   right: var(--side);
   bottom: calc(22 * var(--u));
-  font-size: max(11px, calc(16 * var(--u)));
+  font-size: max(12px, calc(17 * var(--u)));
   font-weight: 500;
   line-height: 1.6;
   letter-spacing: -0.05em;
