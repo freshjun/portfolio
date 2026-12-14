@@ -8,9 +8,10 @@
 
 /* ---------- 1. 디자인 값 (여기만 바꾸면 전체에 반영) ---------- */
 :root {
-  /* 폰트: Helvetica Neue는 파일 없이 이름만 지정 → 맥은 Helvetica Neue, 윈도우는 Arial */
-  --font-sans: "Helvetica Neue", Helvetica, Arial, "SUIT", sans-serif;
-  --font-ko: "SUIT", "Helvetica Neue", sans-serif;
+  /* 폰트: Helvetica Neue·애플 산돌고딕 Neo는 파일 없이 이름만 지정 (기기에 있으면 사용) */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", "SUIT", sans-serif;
+  /* 한글: 맥·아이폰은 애플 산돌고딕 Neo(기기 내장), 윈도우 등은 SUIT(웹폰트) */
+  --font-ko: "Apple SD Gothic Neo", "SUIT", sans-serif;
 
   /* 색 */
   --bg: #ffffff;
