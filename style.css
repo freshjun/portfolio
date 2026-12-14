@@ -23,7 +23,7 @@
   --rule: rgba(0, 0, 0, 0.3); /* 목차 구분선 (피그마 0.3px 검정을 웹용으로 변환) */
 
   /* 여백 */
-  --side: 40px;          /* 좌우 바깥 여백 */
+  --side: 30px;          /* 좌우 바깥 여백 */
   --col-gap: 0.87%;      /* 이미지 칸 사이 간격 (16 / 1840) */
   --project-gap: 80px;   /* 프로젝트 사이 간격 */
 }
@@ -63,7 +63,7 @@ ol { list-style: none; }
   position: absolute;
   left: var(--side);
   top: 24px;
-  font-size: 19px;
+  font-size: 17px;
   font-style: italic;
   line-height: 30px;
 }
@@ -71,7 +71,7 @@ ol { list-style: none; }
 .nav a {
   position: absolute;
   top: 22px;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 26px;
 }
 .nav-work  { left: 66.667%; }   /* 1280 / 1920 — 목차 이름 칸과 같은 선 */
@@ -79,6 +79,16 @@ ol { list-style: none; }
 .nav-info  { right: var(--side); }
 
 .nav a:hover { color: var(--ink); }
+
+/* 메뉴 밑줄: 마우스를 올리거나 누를 때, 그리고 현재 페이지 메뉴(aria-current)에 표시 */
+.nav a:hover,
+.nav a:focus-visible,
+.nav a:active,
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 
 /* ---------- 4. 히어로 ---------- */
 .hero {
@@ -109,7 +119,7 @@ ol { list-style: none; }
   align-items: center;
   gap: 16px;
   color: var(--gray);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 30px;
   letter-spacing: -0.05em;
 }
@@ -122,7 +132,7 @@ ol { list-style: none; }
 .scroll-line {
   display: block;
   width: 1px;
-  height: 74px;
+  height: 66px;
   background: var(--gray);
 }
 
@@ -132,7 +142,7 @@ ol { list-style: none; }
 }
 
 .work-title {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 500;
   line-height: 30px;
   letter-spacing: -0.02em;
@@ -142,6 +152,7 @@ ol { list-style: none; }
 /* 목차 */
 .index {
   width: 35.98%;         /* 662 / 1840 */
+  min-width: 580px;      /* 화면이 좁아져도 분류가 한 줄에 들어가는 최소 폭 */
   margin: 198px 0 180px auto;
 }
 
@@ -156,11 +167,11 @@ ol { list-style: none; }
   transition: opacity 0.2s;
 }
 
-.index .num  { font-size: 13px; font-weight: 500; color: var(--ink); }
-.index .name { font-size: 17px; color: var(--ink); }
-.index .name.ko { font-size: 17.5px; }
-.index .cat  { font-size: 15px; font-weight: 300; color: var(--black); }
-.index .date { font-size: 12px; color: var(--black); text-align: right; }
+.index .num  { font-size: 11px; font-weight: 500; color: var(--ink); }
+.index .name { font-size: 15px; color: var(--ink); }
+.index .name.ko { font-size: 15.5px; }
+.index .cat  { font-size: 13px; font-weight: 300; color: var(--black); white-space: nowrap; }
+.index .date { font-size: 10px; color: var(--black); text-align: right; padding-left: 16px; }
 
 .index:hover a { opacity: 0.35; }
 .index a:hover { opacity: 1; }
@@ -237,7 +248,7 @@ ol { list-style: none; }
   position: absolute;
   left: var(--side);
   bottom: 22px;
-  font-size: 13px;
+  font-size: 11px;
   line-height: 25px;
   letter-spacing: -0.02em;
   color: var(--gray-light);
@@ -247,7 +258,7 @@ ol { list-style: none; }
   position: absolute;
   right: var(--side);
   bottom: 22px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 500;
   line-height: 26px;
   letter-spacing: -0.05em;
@@ -259,9 +270,7 @@ ol { list-style: none; }
 .email:hover { color: var(--ink); }
 
 /* ---------- 7. 작은 화면 (노트북 이하) ---------- */
-@media (max-width: 1280px) {
-  .index { width: 52%; }
-}
+/* (노트북 화면은 위의 min-width로 처리) */
 
 /* ---------- 8. 태블릿·모바일 ---------- */
 @media (max-width: 860px) {
@@ -276,7 +285,7 @@ ol { list-style: none; }
   .hero { height: 70vh; }
 
   .work { padding-top: 120px; }
-  .index { width: 100%; margin: 48px 0 96px; }
+  .index { width: 100%; min-width: 0; margin: 48px 0 96px; }
   .index a { grid-template-columns: 40px 1fr auto; height: auto; padding: 10px 0; }
   .index .cat { display: none; }
 
