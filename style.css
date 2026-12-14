@@ -1,7 +1,9 @@
 /* =========================================================
    freshjun portfolio — main
    기준 시안: Figma 1920px 데스크톱
-   가로 위치는 %로 잡아서 화면 폭이 달라져도 비율이 유지돼요.
+   데스크톱에서는 글자·간격이 모두 --u(= 화면 폭 / 1920)에 비례해서
+   어떤 화면에서도 피그마 시안을 축소한 것과 같은 비율로 보여요.
+   글자는 너무 작아지지 않게 max(최소 크기, 비례 크기)로 지정했어요.
    ========================================================= */
 
 /* ---------- 1. 디자인 값 (여기만 바꾸면 전체에 반영) ---------- */
@@ -22,10 +24,13 @@
   --thumb-light: #f3f3f3;/* 이미지 자리 (밝은 회색) */
   --rule: rgba(0, 0, 0, 0.3); /* 목차 구분선 (피그마 0.3px 검정을 웹용으로 변환) */
 
+  /* 비례 단위: 1920px 화면에서 1px (최대 1.25px까지만 커짐) */
+  --u: min(calc(100vw / 1920), 1.25px);
+
   /* 여백 */
-  --side: 30px;          /* 좌우 바깥 여백 */
+  --side: calc(30 * var(--u));          /* 좌우 바깥 여백 */
   --col-gap: 0.87%;      /* 이미지 칸 사이 간격 (16 / 1840) */
-  --project-gap: 80px;   /* 프로젝트 사이 간격 */
+  --project-gap: calc(80 * var(--u));   /* 프로젝트 사이 간격 */
 }
 
 /* ---------- 2. 기본 초기화 ---------- */
@@ -52,7 +57,7 @@ ol { list-style: none; }
 .site-header {
   position: fixed;       /* 스크롤해도 화면 위에 고정 */
   top: 0; left: 0; right: 0;
-  height: 70px;
+  height: calc(70 * var(--u));
   background: transparent;
   z-index: 10;
   color: var(--gray-dark);
@@ -62,20 +67,20 @@ ol { list-style: none; }
 .intro {
   position: absolute;
   left: var(--side);
-  top: 24px;
-  font-size: 17px;
+  top: calc(24 * var(--u));
+  font-size: max(12px, calc(17 * var(--u)));
   font-style: italic;
-  line-height: 30px;
+  line-height: 1.6;
 }
 
 .nav a {
   position: absolute;
-  top: 22px;
-  font-size: 18px;
-  line-height: 26px;
+  top: calc(22 * var(--u));
+  font-size: max(13px, calc(18 * var(--u)));
+  line-height: 1.45;
 }
 .nav-work  { left: 66.667%; }   /* 1280 / 1920 — 목차 이름 칸과 같은 선 */
-.nav-study { left: calc(66.667% + 58px); }  /* work 기준 58px 오른쪽 → 1920에서 1338, 좁은 화면에서도 안 겹침 */
+.nav-study { left: calc(66.667% + max(44px, calc(58 * var(--u)))); }  /* work 기준 오른쪽 → 1920에서 1338, 안 겹침 */
 .nav-info  { right: var(--side); }
 
 .nav a:hover { color: var(--ink); }
@@ -117,10 +122,10 @@ ol { list-style: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: calc(16 * var(--u));
   color: var(--gray);
-  font-size: 16px;
-  line-height: 30px;
+  font-size: max(11px, calc(16 * var(--u)));
+  line-height: 1.9;
   letter-spacing: -0.05em;
 }
 
@@ -132,19 +137,19 @@ ol { list-style: none; }
 .scroll-line {
   display: block;
   width: 1px;
-  height: 66px;
+  height: calc(66 * var(--u));
   background: var(--gray);
 }
 
 /* ---------- 5. 작업 목록 ---------- */
 .work {
-  padding: 290px var(--side) 0;
+  padding: calc(290 * var(--u)) var(--side) 0;
 }
 
 .work-title {
-  font-size: 30px;
+  font-size: max(21px, calc(30 * var(--u)));
   font-weight: 500;
-  line-height: 30px;
+  line-height: 1;
   letter-spacing: -0.02em;
   color: var(--black);
 }
@@ -152,26 +157,26 @@ ol { list-style: none; }
 /* 목차 */
 .index {
   width: 35.98%;         /* 662 / 1840 */
-  min-width: 580px;      /* 화면이 좁아져도 분류가 한 줄에 들어가는 최소 폭 */
-  margin: 198px 0 180px auto;
+  min-width: 440px;      /* 화면이 좁아져도 분류가 한 줄에 들어가는 최소 폭 */
+  margin: calc(198 * var(--u)) 0 calc(180 * var(--u)) auto;
 }
 
-.index li { margin-bottom: 6px; }
+.index li { margin-bottom: calc(6 * var(--u)); }
 
 .index a {
   display: grid;
   grid-template-columns: 9.37% 36.86% 1fr auto; /* 번호 / 이름 / 분류 / 날짜 */
   align-items: center;
-  height: 42px;
+  height: max(30px, calc(42 * var(--u)));
   border-bottom: 1px solid var(--rule);
   transition: opacity 0.2s;
 }
 
-.index .num  { font-size: 11px; font-weight: 500; color: var(--ink); }
-.index .name { font-size: 15px; color: var(--ink); }
-.index .name.ko { font-size: 15.5px; }
-.index .cat  { font-size: 13px; font-weight: 300; color: var(--black); white-space: nowrap; }
-.index .date { font-size: 10px; color: var(--black); text-align: right; padding-left: 16px; }
+.index .num  { font-size: max(9px, calc(11 * var(--u))); font-weight: 500; color: var(--ink); }
+.index .name { font-size: max(11px, calc(15 * var(--u))); color: var(--ink); }
+.index .name.ko { font-size: max(11.5px, calc(15.5 * var(--u))); }
+.index .cat  { font-size: max(9.5px, calc(13 * var(--u))); font-weight: 300; color: var(--black); white-space: nowrap; }
+.index .date { font-size: max(9px, calc(10 * var(--u))); color: var(--black); text-align: right; padding-left: 12px; }
 
 .index:hover a { opacity: 0.35; }
 .index a:hover { opacity: 1; }
@@ -188,22 +193,22 @@ ol { list-style: none; }
 }
 
 .bar {
-  height: 25px;
+  height: max(19px, calc(25 * var(--u)));
   align-items: center;
   background: var(--bar);
-  font-size: 13px;
+  font-size: max(9.5px, calc(13 * var(--u)));
   color: var(--ink);
 }
 
-.bar .num  { padding-left: 5px; font-size: 12px; }
+.bar .num  { padding-left: 5px; font-size: max(9px, calc(12 * var(--u))); }
 
 .bar .title {
   grid-column: 2;
   display: grid;
   grid-template-columns: 34.2% 1fr;  /* 이름 / 부제 (185 / 541) */
 }
-.bar .name    { font-size: 14px; }
-.bar .name.ko { font-size: 13.5px; }
+.bar .name    { font-size: max(10px, calc(14 * var(--u))); }
+.bar .name.ko { font-size: max(10px, calc(13.5 * var(--u))); }
 
 .bar .meta {
   grid-column: 4;
@@ -211,10 +216,10 @@ ol { list-style: none; }
   justify-content: space-between;
   padding-right: 5px;
 }
-.bar .date { font-size: 12px; color: var(--black); }
+.bar .date { font-size: max(9px, calc(12 * var(--u))); color: var(--black); }
 
 .media {
-  margin-top: 30px;
+  margin-top: calc(30 * var(--u));
   align-items: start;
 }
 .media .thumb:first-child { grid-column: 2; }
@@ -238,8 +243,8 @@ ol { list-style: none; }
 /* ---------- 6. 푸터 ---------- */
 .site-footer {
   position: relative;
-  height: 352px;
-  margin-top: 102px;  /* 마지막 이미지 아래 여백 */
+  height: calc(352 * var(--u));
+  margin-top: calc(102 * var(--u));  /* 마지막 이미지 아래 여백 */
 }
 
 .top-cue { left: 65.47%; }  /* 1257 / 1920 */
@@ -247,9 +252,9 @@ ol { list-style: none; }
 .copyright {
   position: absolute;
   left: var(--side);
-  bottom: 22px;
-  font-size: 11px;
-  line-height: 25px;
+  bottom: calc(22 * var(--u));
+  font-size: max(9px, calc(11 * var(--u)));
+  line-height: 2.2;
   letter-spacing: -0.02em;
   color: var(--gray-light);
 }
@@ -257,10 +262,10 @@ ol { list-style: none; }
 .email {
   position: absolute;
   right: var(--side);
-  bottom: 22px;
-  font-size: 16px;
+  bottom: calc(22 * var(--u));
+  font-size: max(11px, calc(16 * var(--u)));
   font-weight: 500;
-  line-height: 26px;
+  line-height: 1.6;
   letter-spacing: -0.05em;
   color: var(--gray-dark);
 }
@@ -269,12 +274,10 @@ ol { list-style: none; }
 .top-cue:hover,
 .email:hover { color: var(--ink); }
 
-/* ---------- 7. 작은 화면 (노트북 이하) ---------- */
-/* (노트북 화면은 위의 min-width로 처리) */
-
-/* ---------- 8. 태블릿·모바일 ---------- */
+/* ---------- 7. 태블릿·모바일 ---------- */
 @media (max-width: 860px) {
-  :root { --side: 20px; --project-gap: 56px; }
+  /* 모바일은 비례 축소를 끄고(--u = 1px) 아래 값으로 따로 지정 */
+  :root { --u: 1px; --side: 20px; --project-gap: 56px; }
 
   .intro { font-size: 15px; top: 20px; }
   .nav a { font-size: 16px; top: 20px; }
@@ -301,6 +304,7 @@ ol { list-style: none; }
   .media { grid-template-columns: 1fr; row-gap: 12px; margin-top: 12px; }
   .media .thumb:first-child { grid-column: 1; }
 
+  .site-footer { height: 260px; margin-top: 80px; }
   .top-cue { left: 50%; transform: translateX(-50%); bottom: 64px; }
   .copyright, .email { bottom: 16px; }
   .copyright { left: var(--side); font-size: 11px; }
