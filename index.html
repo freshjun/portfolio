@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>freshjun — Portfolio</title>
+  <meta name="description" content="Portfolio of freshjun, a designer who designs experience." />
+
+  <!-- 웹폰트: 한글(SUIT)은 공식 배포 CDN. 로고는 SVG 이미지라 폰트가 필요 없어요 -->
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- ===== 헤더 ===== -->
+  <header class="site-header">
+    <p class="intro">Hi, i’m freshjun who designs experience.</p>
+    <nav class="nav">
+      <a class="nav-work" href="#work">work</a>
+      <a class="nav-study" href="study.html">study</a>
+      <a class="nav-info" href="info.html">info</a>
+    </nav>
+  </header>
+
+  <!-- ===== 히어로 ===== -->
+  <section class="hero">
+    <h1 class="logo"><img src="images/logo.svg" alt="freshjun" /></h1>
+    <a class="scroll-cue" href="#work">
+      <span>Scroll Down</span>
+      <i class="scroll-line" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <!-- ===== 작업 목록 ===== -->
+  <main class="work" id="work">
+    <h2 class="work-title">Projects (8)</h2>
+
+    <!-- 목차: 클릭하면 아래 해당 프로젝트로 이동 -->
+    <ol class="index">
+      <li><a href="#p01"><span class="num">[01]</span><span class="name">aquí</span><span class="cat">UX Service / Web</span><span class="date">SEP-NOV, 2026</span></a></li>
+      <li><a href="#p02"><span class="num">[02]</span><span class="name">BON-D</span><span class="cat">App Icon / Motion Graphics</span><span class="date">MAR-JUL, 2026</span></a></li>
+      <li><a href="#p03"><span class="num">[03]</span><span class="name">DE-RIOT CLUB</span><span class="cat">BX / Graphic / Web</span><span class="date">SEP-NOV, 2024</span></a></li>
+      <li><a href="#p04"><span class="num">[04]</span><span class="name">FUTURA Type Essay</span><span class="cat">Editorial / Typography</span><span class="date">MAR-JUN, 2026</span></a></li>
+      <li><a href="#p05"><span class="num">[05]</span><span class="name">A Strange Village</span><span class="cat">BX / Graphic</span><span class="date">NOV-DEC, 2026</span></a></li>
+      <li><a href="#p06"><span class="num">[06]</span><span class="name">NOL Ticket Icon</span><span class="cat">Icon</span><span class="date">APR-MAY, 2026</span></a></li>
+      <li><a href="#p07"><span class="num">[07]</span><span class="name ko">수호자들</span><span class="cat">Brand Campaign / Web</span><span class="date">DEC, 2026</span></a></li>
+      <li><a href="#p08"><span class="num">[08]</span><span class="name">CASIO NOW</span><span class="cat">Brand Campaign / Film</span><span class="date">SEP-DEC, 2026</span></a></li>
+    </ol>
+
+    <!--
+      프로젝트 블록
+      - 이미지 넣는 법: <figure> 안의 주석을 풀고 파일 경로만 바꾸면 돼요.
+        예) <img src="images/01-aqui-1.jpg" alt="aquí 키비주얼" />
+      - style="--ratio: 541/360" 은 칸의 가로/세로 비율이에요. 이미지 비율에 맞게 바꾸면 돼요.
+    -->
+
+    <!-- [01] aquí -->
+    <article class="project" id="p01">
+      <div class="bar">
+        <span class="num">[01]</span>
+        <span class="title"><span class="name">aquí</span><span class="sub">Pet Loss Care Service</span></span>
+        <span class="meta"><span class="cat">UX Service / Web</span><span class="date">SEP-NOV, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb thumb--light" style="--ratio: 541/360"><!-- <img src="images/01-aqui-1.jpg" alt="" /> --></figure>
+        <figure class="thumb thumb--light" style="--ratio: 541/738"><!-- <img src="images/01-aqui-2.jpg" alt="" /> --></figure>
+        <figure class="thumb thumb--light" style="--ratio: 541/604"><!-- <img src="images/01-aqui-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [02] BON-D -->
+    <article class="project" id="p02">
+      <div class="bar">
+        <span class="num">[02]</span>
+        <span class="title"><span class="name">BON-D</span><span class="sub">Inheritance Asset Service</span></span>
+        <span class="meta"><span class="cat">App Icon / Motion Graphics</span><span class="date">MAR-JUL, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb thumb--light" style="--ratio: 541/360"><!-- <img src="images/02-bond-1.jpg" alt="" /> --></figure>
+        <figure class="thumb thumb--light" style="--ratio: 541/696"><!-- <img src="images/02-bond-2.jpg" alt="" /> --></figure>
+        <figure class="thumb thumb--light" style="--ratio: 541/604"><!-- <img src="images/02-bond-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [03] DE-RIOT CLUB -->
+    <article class="project" id="p03">
+      <div class="bar">
+        <span class="num">[03]</span>
+        <span class="title"><span class="name">DE-RIOT CLUB</span><span class="sub">Poetry Auction Web</span></span>
+        <span class="meta"><span class="cat">BX / Graphic / Web</span><span class="date">SEP-NOV, 2024</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/03-deriot-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/03-deriot-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/689"><!-- <img src="images/03-deriot-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [04] FUTURA Type Essay -->
+    <article class="project" id="p04">
+      <div class="bar">
+        <span class="num">[04]</span>
+        <span class="title"><span class="name">FUTURA Type Essay</span><span class="sub">Geometric Sans Study</span></span>
+        <span class="meta"><span class="cat">Editorial / Typography</span><span class="date">MAR-JUN, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/04-futura-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/04-futura-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/689"><!-- <img src="images/04-futura-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [05] A Strange Village -->
+    <article class="project" id="p05">
+      <div class="bar">
+        <span class="num">[05]</span>
+        <span class="title"><span class="name">A Strange Village</span><span class="sub">Fairy Tale Project</span></span>
+        <span class="meta"><span class="cat">BX / Graphic</span><span class="date">NOV-DEC, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/05-village-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/05-village-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/689"><!-- <img src="images/05-village-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [06] NOL Ticket Icon -->
+    <article class="project" id="p06">
+      <div class="bar">
+        <span class="num">[06]</span>
+        <span class="title"><span class="name">NOL Ticket Icon</span><span class="sub">App Icon Redesign</span></span>
+        <span class="meta"><span class="cat">Icon</span><span class="date">APR-MAY, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/06-nol-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/06-nol-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/689"><!-- <img src="images/06-nol-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [07] 수호자들 -->
+    <article class="project" id="p07">
+      <div class="bar">
+        <span class="num">[07]</span>
+        <span class="title"><span class="name ko">수호자들</span><span class="sub">Buddhist Expo Campaign</span></span>
+        <span class="meta"><span class="cat">Brand Campaign / Web</span><span class="date">DEC, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/07-guardians-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/07-guardians-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/570"><!-- <img src="images/07-guardians-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+
+    <!-- [08] CASIO NOW -->
+    <article class="project" id="p08">
+      <div class="bar">
+        <span class="num">[08]</span>
+        <span class="title"><span class="name">CASIO NOW</span><span class="sub">Time &amp; Lifestyle Campaign</span></span>
+        <span class="meta"><span class="cat">Brand Campaign / Film</span><span class="date">SEP-DEC, 2026</span></span>
+      </div>
+      <div class="media">
+        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/08-casio-1.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/08-casio-2.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/570"><!-- <img src="images/08-casio-3.jpg" alt="" /> --></figure>
+      </div>
+    </article>
+  </main>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="site-footer">
+    <a class="top-cue" href="#top">
+      <span>Back to Top</span>
+      <i class="scroll-line" aria-hidden="true"></i>
+    </a>
+    <p class="copyright">© 2026 freshjun. All rights reserved</p>
+    <a class="email" href="mailto:freshjunkr@gmail.com">freshjunkr@gmail.com</a>
+  </footer>
+
+</body>
+</html>

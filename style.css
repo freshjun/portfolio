@@ -1,0 +1,299 @@
+/* =========================================================
+   freshjun portfolio — main
+   기준 시안: Figma 1920px 데스크톱
+   가로 위치는 %로 잡아서 화면 폭이 달라져도 비율이 유지돼요.
+   ========================================================= */
+
+/* ---------- 1. 디자인 값 (여기만 바꾸면 전체에 반영) ---------- */
+:root {
+  /* 폰트: Helvetica Neue는 파일 없이 이름만 지정 → 맥은 Helvetica Neue, 윈도우는 Arial */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "SUIT", sans-serif;
+  --font-ko: "SUIT", "Helvetica Neue", sans-serif;
+
+  /* 색 */
+  --bg: #ffffff;
+  --ink: #0d0d0d;        /* 본문 검정 */
+  --black: #000000;      /* 분류·날짜 검정 */
+  --gray-dark: #3f3f3f;  /* 헤더·이메일 */
+  --gray: #6d6d6d;       /* Scroll Down / Back to Top */
+  --gray-light: #808080; /* 저작권 */
+  --bar: #ececec;        /* 프로젝트 제목 줄 배경 */
+  --thumb: #c4c4c4;      /* 이미지 자리 (회색) */
+  --thumb-light: #f3f3f3;/* 이미지 자리 (밝은 회색) */
+  --rule: rgba(0, 0, 0, 0.3); /* 목차 구분선 (피그마 0.3px 검정을 웹용으로 변환) */
+
+  /* 여백 */
+  --side: 40px;          /* 좌우 바깥 여백 */
+  --col-gap: 0.87%;      /* 이미지 칸 사이 간격 (16 / 1840) */
+  --project-gap: 80px;   /* 프로젝트 사이 간격 */
+}
+
+/* ---------- 2. 기본 초기화 ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+ol { list-style: none; }
+
+.ko { font-family: var(--font-ko); }
+
+/* ---------- 3. 헤더 ---------- */
+.site-header {
+  position: fixed;       /* 스크롤해도 화면 위에 고정 */
+  top: 0; left: 0; right: 0;
+  height: 70px;
+  background: transparent;
+  z-index: 10;
+  color: var(--gray-dark);
+  letter-spacing: -0.05em;
+}
+
+.intro {
+  position: absolute;
+  left: var(--side);
+  top: 24px;
+  font-size: 19px;
+  font-style: italic;
+  line-height: 30px;
+}
+
+.nav a {
+  position: absolute;
+  top: 22px;
+  font-size: 20px;
+  line-height: 26px;
+}
+.nav-work  { left: 66.667%; }   /* 1280 / 1920 — 목차 이름 칸과 같은 선 */
+.nav-study { left: 69.6875%; }  /* 1338 / 1920 */
+.nav-info  { right: var(--side); }
+
+.nav a:hover { color: var(--ink); }
+
+/* ---------- 4. 히어로 ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.logo {
+  position: absolute;
+  left: -9.88vw;         /* -189.7 / 1920 — 시안의 로고 위치 */
+  top: -1.19vw;          /* -22.9 / 1920 */
+  width: 112.86vw;       /* 2167 / 1920 — 화면 폭에 맞춰 커지고 작아져요 */
+  line-height: 0;
+  user-select: none;
+  pointer-events: none;
+}
+.logo img { display: block; width: 100%; height: auto; }
+
+/* Scroll Down / Back to Top 공통 */
+.scroll-cue,
+.top-cue {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--gray);
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: -0.05em;
+}
+
+.scroll-cue {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.scroll-line {
+  display: block;
+  width: 1px;
+  height: 74px;
+  background: var(--gray);
+}
+
+/* ---------- 5. 작업 목록 ---------- */
+.work {
+  padding: 290px var(--side) 0;
+}
+
+.work-title {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+  color: var(--black);
+}
+
+/* 목차 */
+.index {
+  width: 35.98%;         /* 662 / 1840 */
+  margin: 198px 0 180px auto;
+}
+
+.index li { margin-bottom: 6px; }
+
+.index a {
+  display: grid;
+  grid-template-columns: 9.37% 36.86% 1fr auto; /* 번호 / 이름 / 분류 / 날짜 */
+  align-items: center;
+  height: 42px;
+  border-bottom: 1px solid var(--rule);
+  transition: opacity 0.2s;
+}
+
+.index .num  { font-size: 13px; font-weight: 500; color: var(--ink); }
+.index .name { font-size: 17px; color: var(--ink); }
+.index .name.ko { font-size: 17.5px; }
+.index .cat  { font-size: 15px; font-weight: 300; color: var(--black); }
+.index .date { font-size: 12px; color: var(--black); text-align: right; }
+
+.index:hover a { opacity: 0.35; }
+.index a:hover { opacity: 1; }
+
+/* 프로젝트 블록 — 제목 줄과 이미지가 같은 4칸 그리드를 써서 세로선이 맞아요 */
+.project { margin-bottom: var(--project-gap); }
+.project:last-child { margin-bottom: 0; }
+
+.bar,
+.media {
+  display: grid;
+  grid-template-columns: 170fr 541fr 541fr 541fr;
+  column-gap: var(--col-gap);
+}
+
+.bar {
+  height: 25px;
+  align-items: center;
+  background: var(--bar);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.bar .num  { padding-left: 5px; font-size: 12px; }
+
+.bar .title {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 34.2% 1fr;  /* 이름 / 부제 (185 / 541) */
+}
+.bar .name    { font-size: 14px; }
+.bar .name.ko { font-size: 13.5px; }
+
+.bar .meta {
+  grid-column: 4;
+  display: flex;
+  justify-content: space-between;
+  padding-right: 5px;
+}
+.bar .date { font-size: 12px; color: var(--black); }
+
+.media {
+  margin-top: 30px;
+  align-items: start;
+}
+.media .thumb:first-child { grid-column: 2; }
+
+.thumb {
+  aspect-ratio: var(--ratio);
+  background: var(--thumb);
+  border-radius: 1px;
+  overflow: hidden;
+}
+.thumb--light { background: var(--thumb-light); }
+
+.thumb img,
+.thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 6. 푸터 ---------- */
+.site-footer {
+  position: relative;
+  height: 352px;
+  margin-top: 102px;  /* 마지막 이미지 아래 여백 */
+}
+
+.top-cue { left: 65.47%; }  /* 1257 / 1920 */
+
+.copyright {
+  position: absolute;
+  left: var(--side);
+  bottom: 22px;
+  font-size: 13px;
+  line-height: 25px;
+  letter-spacing: -0.02em;
+  color: var(--gray-light);
+}
+
+.email {
+  position: absolute;
+  right: var(--side);
+  bottom: 22px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.05em;
+  color: var(--gray-dark);
+}
+
+.scroll-cue:hover,
+.top-cue:hover,
+.email:hover { color: var(--ink); }
+
+/* ---------- 7. 작은 화면 (노트북 이하) ---------- */
+@media (max-width: 1280px) {
+  .index { width: 52%; }
+}
+
+/* ---------- 8. 태블릿·모바일 ---------- */
+@media (max-width: 860px) {
+  :root { --side: 20px; --project-gap: 56px; }
+
+  .intro { font-size: 15px; top: 20px; }
+  .nav a { font-size: 16px; top: 20px; }
+  .nav-work  { left: auto; right: calc(var(--side) + 92px); }
+  .nav-study { left: auto; right: calc(var(--side) + 40px); }
+  .intro { max-width: 52%; line-height: 20px; }
+
+  .hero { height: 70vh; }
+
+  .work { padding-top: 120px; }
+  .index { width: 100%; margin: 48px 0 96px; }
+  .index a { grid-template-columns: 40px 1fr auto; height: auto; padding: 10px 0; }
+  .index .cat { display: none; }
+
+  .bar {
+    grid-template-columns: 40px 1fr;
+    height: auto;
+    padding: 6px 0;
+    row-gap: 4px;
+  }
+  .bar .title { grid-column: 2; grid-template-columns: auto 1fr; gap: 12px; }
+  .bar .meta  { grid-column: 2; }
+
+  .media { grid-template-columns: 1fr; row-gap: 12px; margin-top: 12px; }
+  .media .thumb:first-child { grid-column: 1; }
+
+  .top-cue { left: 50%; transform: translateX(-50%); bottom: 64px; }
+  .copyright, .email { bottom: 16px; }
+  .copyright { left: var(--side); font-size: 11px; }
+  .email { font-size: 14px; }
+}
