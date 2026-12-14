@@ -83,7 +83,8 @@ ol { list-style: none; }
 .nav-study { left: calc(66.667% + max(44px, calc(58 * var(--u)))); }  /* work 기준 오른쪽 → 1920에서 1338, 안 겹침 */
 .nav-info  { right: var(--side); }
 
-.nav a:hover { color: var(--ink); }
+.nav a:hover,
+.intro:hover { color: var(--ink); }
 
 /* 메뉴 밑줄: 마우스를 올리거나 누를 때, 그리고 현재 페이지 메뉴(aria-current)에 표시 */
 .nav a:hover,
@@ -309,4 +310,51 @@ ol { list-style: none; }
   .copyright, .email { bottom: 16px; }
   .copyright { left: var(--side); font-size: 11px; }
   .email { font-size: 14px; }
+}
+
+/* =========================================================
+   8. 인터랙션 (script.js와 함께 작동)
+   ========================================================= */
+
+/* 프로젝트 전체가 하나의 링크 */
+.project-link { display: block; }
+
+/* 호버 시 회색 바·이미지가 아주 살짝 하얘짐 */
+.bar,
+.thumb { position: relative; }
+.bar::after,
+.thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.project-link:hover .bar::after,
+.project-link:hover .thumb::after,
+.project-link:focus-visible .bar::after,
+.project-link:focus-visible .thumb::after { opacity: 0.25; }
+
+/* 목차: 스크롤해서 보이면 한 줄씩 아래에서 위로 스윽 */
+.js .index li {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js .index.is-visible li { opacity: 1; transform: none; }
+
+/* 프로젝트: 스크롤해서 보이면 투명도 0 → 100 (한 번만, 올릴 때는 그대로) */
+.js .project {
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.js .project.is-visible { opacity: 1; }
+
+/* 움직임 줄이기 설정을 켠 사용자는 바로 보이게 */
+@media (prefers-reduced-motion: reduce) {
+  .js .index li,
+  .js .project { opacity: 1; transform: none; transition: none; }
 }
