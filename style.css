@@ -675,9 +675,7 @@ ol { list-style: none; }
 }
 .typo-hero__stage {
   position: absolute;
-  inset: 0;
-  top: calc(70 * var(--u));   /* 헤더 높이만큼 비움 → 메뉴와 겹치지 않음 */
-  overflow: hidden;           /* 헤더 쪽으로 넘치는 글자는 잘라냄 */
+  inset: 0;                   /* 화면 맨 위부터: 글자가 헤더(메뉴) 뒤로 지나감 */
   font-family: var(--font-sans);
   will-change: opacity;
 }
