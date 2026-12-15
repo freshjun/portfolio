@@ -15,7 +15,7 @@ const reveal = new IntersectionObserver((entries, observer) => {
   });
 }, { threshold: 0.15 });
 
-document.querySelectorAll('.index, .project').forEach((el) => reveal.observe(el));
+document.querySelectorAll('.work-title, .index, .project').forEach((el) => reveal.observe(el));
 
 // 07·08 : 상세페이지 준비 중 — 클릭하면 이동하지 않고 커서 위에 문구 표시
 const tip = document.createElement('span');
