@@ -650,3 +650,6 @@ ol { list-style: none; }
 }
 .info-download { text-decoration: underline; text-underline-position: from-font; }
 .info-links a:hover { opacity: 0.6; }
+
+/* study : 준비 중 — 클릭되지 않게 (모양은 그대로) */
+.nav-study[aria-disabled="true"] { pointer-events: none; cursor: default; }
