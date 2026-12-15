@@ -34,7 +34,7 @@
       </div>
 
       <div class="detail-info">
-        <div class="detail-desc">
+        <div class="detail-desc" style="--ko-w: 429; --en-w: 451">
           <p class="desc-ko">펫로스 전후 통합 지원 서비스 ‘아키’는 캡스톤 프로젝트로 출발했습니다. 보호자가 반려동물의 마지막을 후회 없이 돌보고, 이별 이후 일상까지 안전하게 영위해 나가도록 돕습니다.</p>
           <p class="desc-en">aquí, an integrated support service for before and after pet loss, began as a capstone project. It helps guardians care for their pets’ final moments without regret and carry on with their daily lives safely after the farewell.</p>
         </div>
@@ -62,7 +62,9 @@
 
     <!--
       ===== 작업 내용 =====
-      이미지: 피그마에서 aqui-01 ~ aqui-16 프레임을 내보내 images/aqui 폴더에 넣으면 자동으로 보여요.
+      이미지·영상: images/aqui 폴더에 넣으면 자동으로 보여요.
+      영상(07·08·09)은 mp4 파일이고 (04는 지금 이미지 aqui-04.png), 소리 없이 자동 반복 재생돼요.
+      03은 카드 캐러셀(aqui.js, 카드 사진은 images/aqui/cards 폴더의 card-01~12.jpg), 06은 창(process-01~06.webp: Target_Shape → Output_Blueprint → Resin_Printing → Sanding → Double_Coating → Finishing)이 왼쪽으로 계속 흘러가요.
       --ratio 는 칸의 가로/세로 비율, --bg 는 이미지가 뜨기 전 배경색이에요.
     -->
     <div class="detail-body">
@@ -82,7 +84,9 @@
         </aside>
         <div class="row-media pair">
           <figure class="shot" style="--ratio: 735/910; --bg: #f9f9f9"><img src="../images/aqui/aqui-02.jpg" alt="기획 작업 장면" loading="lazy" /></figure>
-          <figure class="shot" style="--ratio: 735/910; --bg: #f9f9f9"><img src="../images/aqui/aqui-03.jpg" alt="반려동물 기억 카드 콜라주" loading="lazy" /></figure>
+          <figure class="shot cards" style="--ratio: 735/910; --bg: #f8f8f8" aria-label="반려동물을 떠나보낸 보호자들의 이야기 카드가 한 칸씩 위로 올라가는 모션">
+            <div class="cards-stage"></div>
+          </figure>
         </div>
       </div>
 
@@ -93,7 +97,7 @@
           <p class="note-text">반려동물과의 이별을 겪는 보호자의 마음을 헤아려 진중하고 따뜻한 무드의 콘셉트 이미지를 선정했습니다. 조약돌 형태의 NFC 키링은 앱으로 연결되는 매개체이자 반려동물과의 추억을 간직하는 오브제로 설계했습니다.</p>
         </aside>
         <div class="row-media pair">
-          <figure class="shot" style="--ratio: 735/910; --bg: #f9f9f9"><img src="../images/aqui/aqui-04.jpg" alt="aquí 모바일 앱 화면" loading="lazy" /></figure>
+          <figure class="shot" style="--ratio: 735/910; --bg: #f9f9f9"><img src="../images/aqui/aqui-04.png" alt="aquí 모바일 앱 화면" loading="lazy" /></figure>
           <figure class="shot shot--small" style="--ratio: 372/230; --bg: #f9f9f9"><img src="../images/aqui/aqui-05.jpg" alt="콘셉트 이미지" loading="lazy" /></figure>
         </div>
       </div>
@@ -101,7 +105,9 @@
       <!-- 06 -->
       <div class="row">
         <div class="row-media">
-          <figure class="shot" style="--ratio: 1485/910; --bg: #f9f9f9"><img src="../images/aqui/aqui-06.jpg" alt="NFC 키링 제작 과정" loading="lazy" /></figure>
+          <figure class="shot marquee marquee--h" style="--ratio: 1485/910; --bg: #f9f9f9" aria-label="NFC 키링 제작 과정 사진 창들이 옆으로 흐르는 모션">
+            <div class="marquee-track"><div class="marquee-set"><img src="../images/aqui/process-01.webp" alt="Target Shape" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-02.webp" alt="Output Blueprint" style="--w: 37.14; aspect-ratio: 1313/1046" /><img src="../images/aqui/process-03.webp" alt="Resin Printing" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-04.webp" alt="Sanding" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-05.webp" alt="Double Coating" style="--w: 37.14; aspect-ratio: 1313/1046" /><img src="../images/aqui/process-06.webp" alt="Finishing" style="--w: 37.14; aspect-ratio: 1313/1046" /></div><div class="marquee-set" aria-hidden="true"><img src="../images/aqui/process-01.webp" alt="" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-02.webp" alt="" style="--w: 37.14; aspect-ratio: 1313/1046" /><img src="../images/aqui/process-03.webp" alt="" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-04.webp" alt="" style="--w: 28.28; aspect-ratio: 1000/1046" /><img src="../images/aqui/process-05.webp" alt="" style="--w: 37.14; aspect-ratio: 1313/1046" /><img src="../images/aqui/process-06.webp" alt="" style="--w: 37.14; aspect-ratio: 1313/1046" /></div></div>
+          </figure>
         </div>
       </div>
 
@@ -112,7 +118,7 @@
           <p class="note-text">정해진 웹 스토리를 토대로 웹 와이어프레임 설계 후 섹션별 메시지가 자연스럽게 이어지도록 카피 방향성을 정리하고 화면을 디자인했습니다. 이후 짧은 일정 속에서도 개발자와 긴밀히 소통하며 사용자 몰입도를 높이기 위해 세부 요소를 다듬었습니다.</p>
         </aside>
         <div class="row-media">
-          <figure class="shot" style="--ratio: 1485/808; --bg: #fefefe"><img src="../images/aqui/aqui-07.jpg" alt="NFC 키링 웹 섹션" loading="lazy" /></figure>
+          <figure class="shot shot--trim" style="--ratio: 1705/1080; --bg: #dbd9dc; --trim: 5.6%"><video src="../images/aqui/aqui-07.mp4" autoplay muted loop playsinline preload="metadata" aria-label="NFC 키링 웹 섹션"></video></figure>
         </div>
       </div>
 
@@ -123,14 +129,14 @@
             <p class="credit">Type Logo by. <span>Minha Kang</span></p>
             <p class="credit">After-Loss Mode UI by. <span>Eunhwa Choi, Minha Kang</span></p>
           </div>
-          <figure class="shot shot--small" style="--ratio: 372/230; --bg: #f9f9f9"><img src="../images/aqui/aqui-08.jpg" alt="콘셉트 이미지" loading="lazy" /></figure>
+          <figure class="shot shot--small" style="--ratio: 372/230; --bg: #f9f9f9"><video src="../images/aqui/aqui-08.mp4" autoplay muted loop playsinline preload="metadata" aria-label="콘셉트 이미지"></video></figure>
         </div>
       </div>
 
       <!-- 09 -->
       <div class="row">
         <div class="row-media">
-          <figure class="shot" style="--ratio: 1485/808; --bg: #fefefe"><img src="../images/aqui/aqui-09.jpg" alt="이별 이후 모드 웹 섹션" loading="lazy" /></figure>
+          <figure class="shot" style="--ratio: 1485/808; --bg: #fefefe"><video src="../images/aqui/aqui-09.mp4" autoplay muted loop playsinline preload="metadata" aria-label="이별 이후 모드 웹 섹션"></video></figure>
         </div>
       </div>
 
@@ -182,5 +188,7 @@
     <p class="copyright">© 2026 freshjun. All rights reserved</p>
   </footer>
 
+  <!-- aqui.js 는 바깥(맨 위) 폴더에 있어서 ../ -->
+  <script src="../aqui.js" defer></script>
 </body>
 </html>
