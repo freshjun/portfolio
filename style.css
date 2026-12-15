@@ -632,8 +632,7 @@ ol { list-style: none; }
 
 /* 07·08: 디자인 나오기 전까지 이미지 박스 숨김 + 두 제목 줄 사이 간격 20px
    (디자인이 나오면 이 두 줄만 지우면 원래대로 돌아와요) */
-#p07 .media, #p08 .media { display: none; }
-#p07 { margin-bottom: 20px; }
+/* 07 수호자들은 index.html 에서 임시로 숨김 (CASIO NOW 가 07번) */
 
 /* 상세페이지 프로젝트명: 번호·소개글과 윗선 맞춤 */
 .detail-title .name { margin-top: 0; }
@@ -748,6 +747,61 @@ ol { list-style: none; }
     top: calc(106 * var(--u));
     left: var(--side);
     z-index: 5;            /* 본문 위, 헤더(10) 아래 */
+    width: calc(375 * var(--u) - var(--side));   /* 왼쪽 칸 폭 */
+  }
+  /* 제목 뒤 흰 띠: 스크롤되는 글·이미지가 제목 뒤로 비쳐 겹치지 않게 가림 */
+  .detail-title::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: calc(-106 * var(--u));      /* 화면 맨 위부터 */
+    bottom: calc(-24 * var(--u));    /* 제목 아래로 조금 더 */
+    left: calc(-1 * var(--side));
+    right: 0;
+    background: #fff;
   }
   .detail-info { grid-column: 2; }   /* 제목이 빠져도 소개글은 오른쪽 칸 그대로 */
 }
+
+/* CASIO NOW 세 번째 칸: 음성 파일 재생 바 (피그마 #303030 칸) — 가는 선 하나로 단조롭게 */
+.thumb--voice { background: #303030; }
+.voice {
+  display: flex; align-items: center; gap: calc(16 * var(--u));
+  height: 100%;
+  padding: 0 calc(28 * var(--u));
+  color: #fff;
+}
+.voice-btn {                                    /* 테두리 없는 작은 재생 표시 */
+  flex: none;
+  width: 18px; height: 18px; padding: 0;
+  border: 0; background: transparent; cursor: pointer;
+  display: grid; place-items: center;
+}
+.voice-icon {                                   /* ▶ */
+  width: 0; height: 0;
+  border-style: solid; border-color: transparent transparent transparent #fff;
+  border-width: 4.5px 0 4.5px 7px;
+}
+.voice.is-playing .voice-icon {                 /* ❚❚ */
+  width: 7px; height: 9px; border: 0;
+  border-left: 2px solid #fff; border-right: 2px solid #fff;
+}
+.voice-track {                                  /* 1px 가는 선 */
+  position: relative; flex: 1;
+  height: 13px;                                 /* 누르기 쉬운 높이 (선은 가운데 1px) */
+  cursor: pointer;
+}
+.voice-track::before,
+.voice-fill {
+  content: ""; position: absolute; left: 0; top: 50%;
+  height: 1px; transform: translateY(-50%);
+}
+.voice-track::before { right: 0; background: rgba(255,255,255,.3); }
+.voice-fill { width: 0; background: #fff; }
+.voice-time {
+  flex: none; min-width: 2.6em; text-align: right;
+  font-size: max(10px, calc(12 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+}
+.thumb--voice::after { display: none; }        /* 호버 어둡게 효과 끄기 */

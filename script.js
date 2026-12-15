@@ -57,3 +57,37 @@ document.querySelectorAll('.index a[href^="#"]').forEach((link) => {
     history.replaceState(null, '', link.getAttribute('href'));
   });
 });
+
+// CASIO NOW 썸네일: 음성 재생 바 (클릭해도 프로젝트 링크·TO BE CONTINUE는 동작하지 않음)
+document.querySelectorAll('.thumb--voice').forEach((box) => {
+  const ui = box.querySelector('.voice');
+  const audio = box.querySelector('audio');
+  const track = box.querySelector('.voice-track');
+  const fill = box.querySelector('.voice-fill');
+  const time = box.querySelector('.voice-time');
+  const fmt = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const paint = () => {
+    const r = audio.duration ? audio.currentTime / audio.duration : 0;
+    fill.style.width = (r * 100) + '%';
+    if (audio.duration) time.textContent = fmt(audio.paused && audio.currentTime === 0 ? audio.duration : audio.currentTime);
+  };
+  const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+
+  box.addEventListener('click', stop);              // 링크 이동·안내 문구 막기
+  ui.querySelector('.voice-btn').addEventListener('click', (e) => {
+    stop(e);
+    audio.paused ? audio.play() : audio.pause();
+  });
+  track.addEventListener('click', (e) => {
+    stop(e);
+    if (!audio.duration) return;
+    const r = (e.clientX - track.getBoundingClientRect().left) / track.offsetWidth;
+    audio.currentTime = Math.max(0, Math.min(1, r)) * audio.duration;
+    if (audio.paused) audio.play();
+  });
+  audio.addEventListener('play', () => ui.classList.add('is-playing'));
+  audio.addEventListener('pause', () => ui.classList.remove('is-playing'));
+  audio.addEventListener('ended', () => { audio.currentTime = 0; paint(); });
+  audio.addEventListener('timeupdate', paint);
+  audio.addEventListener('loadedmetadata', paint);
+});

@@ -50,7 +50,7 @@
 
   <!-- ===== 작업 목록 ===== -->
   <main class="work" id="work">
-    <h2 class="work-title">Projects (8)</h2>
+    <h2 class="work-title">Projects (7)</h2>
 
     <!-- 목차: 클릭하면 아래 해당 프로젝트로 이동 -->
     <ol class="index">
@@ -60,8 +60,8 @@
       <li><a href="#p04"><span class="num">[04]</span><span class="name">FUTURA Type Essay</span><span class="cat">Editorial / Typography</span><span class="date">MAR-JUN, 2026</span></a></li>
       <li><a href="#p05"><span class="num">[05]</span><span class="name">A Strange Village</span><span class="cat">BX / Graphic</span><span class="date">NOV-DEC, 2026</span></a></li>
       <li><a href="#p06"><span class="num">[06]</span><span class="name">NOL Ticket Icon</span><span class="cat">Icon</span><span class="date">APR-MAY, 2026</span></a></li>
-      <li><a href="#p07"><span class="num">[07]</span><span class="name ko">수호자들</span><span class="cat">Brand Campaign / Web</span><span class="date">DEC, 2026</span></a></li>
-      <li><a href="#p08"><span class="num">[08]</span><span class="name">CASIO NOW</span><span class="cat">Brand Campaign / Film</span><span class="date">SEP-DEC, 2026</span></a></li>
+      <template><!-- 07 수호자들 임시로 숨김: <template> 태그만 지우면 다시 보임 --><li><a href="#p07"><span class="num">[07]</span><span class="name ko">수호자들</span><span class="cat">Brand Campaign / Web</span><span class="date">DEC, 2026</span></a></li></template>
+      <li><a href="#p08"><span class="num">[07]</span><span class="name">CASIO NOW</span><span class="cat">Brand Campaign / Film</span><span class="date">SEP-DEC, 2026</span></a></li>
     </ol>
 
     <!--
@@ -168,7 +168,8 @@
       </a>
     </article>
 
-    <!-- [07] 수호자들 -->
+    <!-- [07] 수호자들 — 임시로 숨김: 아래 <template> 와 </template> 두 줄만 지우면 다시 보여요 -->
+    <template>
     <article class="project" id="p07">
       <a class="project-link" href="works/guardians.html" data-soon>
       <div class="bar">
@@ -183,19 +184,27 @@
       </div>
       </a>
     </article>
+    </template>
 
-    <!-- [08] CASIO NOW -->
+    <!-- [07] CASIO NOW (수호자들을 숨기는 동안 07번) — 세 번째 칸은 음성 파일 재생 바 -->
     <article class="project" id="p08">
       <a class="project-link" href="works/casio-now.html" data-soon>
       <div class="bar">
-        <span class="num">[08]</span>
+        <span class="num">[07]</span>
         <span class="title"><span class="name">CASIO NOW</span><span class="sub">Time &amp; Lifestyle Campaign</span></span>
         <span class="meta"><span class="cat">Brand Campaign / Film</span><span class="date">SEP-DEC, 2026</span></span>
       </div>
       <div class="media">
-        <figure class="thumb" style="--ratio: 541/354"><!-- <img src="images/08-casio-1.jpg" alt="" /> --></figure>
-        <figure class="thumb" style="--ratio: 541/444"><!-- <img src="images/08-casio-2.jpg" alt="" /> --></figure>
-        <figure class="thumb" style="--ratio: 541/570"><!-- <img src="images/08-casio-3.jpg" alt="" /> --></figure>
+        <figure class="thumb" style="--ratio: 541/264"><img src="images/thumbs/07-casio-1.jpg" alt="" loading="lazy" /></figure>
+        <figure class="thumb" style="--ratio: 541/57"><img src="images/thumbs/07-casio-3.png" alt="" loading="lazy" /></figure>
+        <figure class="thumb thumb--voice" style="--ratio: 541/123">
+          <div class="voice">
+            <button class="voice-btn" type="button" aria-label="음성 재생"><span class="voice-icon" aria-hidden="true"></span></button>
+            <div class="voice-track" aria-hidden="true"><span class="voice-fill"></span></div>
+            <span class="voice-time">0:37</span>
+          </div>
+          <audio src="images/thumbs/07-casio-voice.mp3" preload="metadata"></audio>
+        </figure>
       </div>
       </a>
     </article>
