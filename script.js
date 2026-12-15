@@ -16,3 +16,44 @@ const reveal = new IntersectionObserver((entries, observer) => {
 }, { threshold: 0.15 });
 
 document.querySelectorAll('.index, .project').forEach((el) => reveal.observe(el));
+
+// 07·08 : 상세페이지 준비 중 — 클릭하면 이동하지 않고 커서 위에 문구 표시
+const tip = document.createElement('span');
+tip.className = 'soon-tip';
+tip.textContent = 'TO BE CONTINUE';
+document.body.appendChild(tip);
+let tipTimer;
+
+document.querySelectorAll('[data-soon]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    tip.style.left = e.clientX + 'px';
+    tip.style.top = e.clientY + 'px';
+    tip.classList.add('on');
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => tip.classList.remove('on'), 1200);
+  });
+  link.addEventListener('mousemove', (e) => {
+    tip.style.left = e.clientX + 'px';
+    tip.style.top = e.clientY + 'px';
+  });
+});
+
+// 목차 클릭 시: 프로젝트 바가 헤더 아래 25px 지점에 멈추도록 이동
+const header = document.querySelector('.site-header');
+const GAP = 25;
+
+document.querySelectorAll('.index a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    if (link.hasAttribute('data-soon')) return;
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    // 등장 애니메이션(아래로 24px 밀림)의 영향을 받지 않는 실제 위치 계산
+    let top = 0;
+    for (let el = target; el; el = el.offsetParent) top += el.offsetTop;
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    window.scrollTo({ top: top - headerBottom - GAP, behavior: 'smooth' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+});
