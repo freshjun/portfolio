@@ -205,16 +205,3 @@ const CONFIG = {
   });
 })();
 
-/* 인물 사진 목록 자리(준비 중): 마우스를 올리면 커서 위에 TO BE CONTINUE */
-(() => {
-  const area = document.querySelector('.study-list');
-  if (!area) return;
-  const tip = document.createElement('span');
-  tip.className = 'soon-tip';
-  tip.textContent = 'TO BE CONTINUE';
-  document.body.appendChild(tip);
-  const move = (e) => { tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; };
-  area.addEventListener('mouseenter', (e) => { move(e); tip.classList.add('on'); });
-  area.addEventListener('mousemove', move);
-  area.addEventListener('mouseleave', () => tip.classList.remove('on'));
-})();

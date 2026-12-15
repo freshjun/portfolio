@@ -734,7 +734,7 @@ ol { list-style: none; }
   overflow: hidden;
 }
 .study-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.study-page .site-footer { margin-top: calc(121 * var(--u)); }
+.study-page .site-footer { margin-top: 0; }   /* 타이포 모션 바로 아래 푸터 */
 @media (max-width: 860px) {
   .study-list { grid-template-columns: repeat(4, 1fr); column-gap: 8px; padding: 0 20px; }
   .study-cell { height: auto; aspect-ratio: 164 / 185; }
