@@ -714,13 +714,12 @@ ol { list-style: none; }
   line-height: 1.9;
   word-break: keep-all;
 }
-/* 인물 사진 목록 (임시): 피그마 study 하단 — 164×185 칸 7열, 열 간격 24, 왼쪽 30
+/* 인물 사진 목록 (임시): 피그마 study 하단 — 164×185 칸을 화면 너비만큼(1920px에서 10열), 열 간격 24, 왼쪽 30
    칸 가운데에 76.5×93.6 회색(#e6e6e6) 사진 자리. 마우스를 올리면 TO BE CONTINUE 표시 */
 .study-list {
   display: grid;
-  grid-template-columns: repeat(7, calc(164 * var(--u)));
+  grid-template-columns: repeat(auto-fill, calc(164 * var(--u)));  /* 오른쪽 끝까지 칸 채움 */
   column-gap: calc(24 * var(--u));
-  width: max-content;
   padding: 0 calc(30 * var(--u));
   margin-top: calc(80 * var(--u));
   cursor: default;
@@ -739,7 +738,7 @@ ol { list-style: none; }
 .study-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .study-page .site-footer { margin-top: calc(121 * var(--u)); }
 @media (max-width: 860px) {
-  .study-list { grid-template-columns: repeat(4, 1fr); column-gap: 8px; width: auto; padding: 0 20px; }
+  .study-list { grid-template-columns: repeat(4, 1fr); column-gap: 8px; padding: 0 20px; }
   .study-cell { height: auto; aspect-ratio: 164 / 185; }
   .study-photo { width: 47%; height: auto; aspect-ratio: 76.5 / 93.6; }
 }
