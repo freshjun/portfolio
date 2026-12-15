@@ -662,3 +662,85 @@ ol { list-style: none; }
 
 /* study : 준비 중 — 클릭되지 않게 (모양은 그대로) */
 .nav-study[aria-disabled="true"] { pointer-events: none; cursor: default; }
+
+/* =========================================================
+   10. study 페이지 — 히어로 타이포 모션 + 주 콘텐츠
+   ========================================================= */
+.typo-hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;            /* 모바일 주소창 높이까지 고려 */
+  overflow: hidden;
+  background: #fff;
+}
+.typo-hero__stage {
+  position: absolute;
+  inset: 0;
+  top: calc(70 * var(--u));   /* 헤더 높이만큼 비움 → 메뉴와 겹치지 않음 */
+  overflow: hidden;           /* 헤더 쪽으로 넘치는 글자는 잘라냄 */
+  font-family: var(--font-sans);
+  will-change: opacity;
+}
+.typo-line {
+  position: absolute;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: var(--typo-fs, 15px);
+  color: #000;
+  user-select: none;
+}
+.typo-line--h { letter-spacing: 0.55em; }        /* 가로: 넓은 자간 */
+.typo-line--v {                                  /* 세로: 90° 회전 */
+  writing-mode: vertical-rl;
+  text-orientation: sideways;
+  letter-spacing: 0.2em;
+}
+.typo-line span { visibility: hidden; }
+.typo-line span.on { visibility: visible; }
+
+.study-content {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 160px 24px 80px;
+  color: #000;
+}
+.study-content h1 {
+  font: 500 13px/1 var(--font-sans);
+  letter-spacing: 0.3em;
+  margin-bottom: 48px;
+}
+.study-content p {
+  font-size: 16px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+/* 인물 사진 목록 (임시): 피그마 study 하단 — 164×185 칸 7열, 열 간격 24, 왼쪽 30
+   칸 가운데에 76.5×93.6 회색(#e6e6e6) 사진 자리. 마우스를 올리면 TO BE CONTINUE 표시 */
+.study-list {
+  display: grid;
+  grid-template-columns: repeat(7, calc(164 * var(--u)));
+  column-gap: calc(24 * var(--u));
+  width: max-content;
+  padding: 0 calc(30 * var(--u));
+  margin-top: calc(80 * var(--u));
+  cursor: default;
+}
+.study-cell {
+  height: calc(185 * var(--u));
+  display: flex; align-items: center; justify-content: center;
+}
+.study-photo {
+  display: block;
+  width: calc(76.5 * var(--u));
+  height: calc(93.6 * var(--u));
+  background: #e6e6e6;
+  overflow: hidden;
+}
+.study-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.study-page .site-footer { margin-top: calc(121 * var(--u)); }
+@media (max-width: 860px) {
+  .study-list { grid-template-columns: repeat(4, 1fr); column-gap: 8px; width: auto; padding: 0 20px; }
+  .study-cell { height: auto; aspect-ratio: 164 / 185; }
+  .study-photo { width: 47%; height: auto; aspect-ratio: 76.5 / 93.6; }
+}
+}
