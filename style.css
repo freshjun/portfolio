@@ -658,6 +658,7 @@ ol { list-style: none; }
   color: #232323;
 }
 .info-download { text-decoration: underline; text-underline-position: from-font; }
+.info-download[aria-disabled="true"] { pointer-events: none; cursor: default; }   /* PDF 준비 전: 클릭 안 됨 */
 .info-links a:hover { opacity: 0.6; }
 
 /* study : 준비 중 — 클릭되지 않게 (모양은 그대로) */
@@ -751,7 +752,15 @@ ol { list-style: none; }
 .meta--side dt, .meta--side dd { line-height: 1.6; }
 
 /* 결과물(Output): 왼쪽 칸 설명 바로 아래 */
-.meta--out { margin-top: calc(28 * var(--u)); line-height: 1.6; color: var(--black); }   /* 'Web ↗' 만, 왼쪽 정렬 */
+/* 웹 바로가기 'Web ↗': 프로젝트명과 같은 줄, 왼쪽 고정 칸의 오른쪽 끝 */
+.out-link--title {
+  margin-left: auto;
+  align-self: center;
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: 1.6;
+  color: var(--black);
+  white-space: nowrap;
+}
 
 /* 설명 박스: 사진 사이, 오른쪽 반 칸 (피그마 Frame 728 — 727×200, #f6f6f6) */
 .note-row .note {
