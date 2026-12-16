@@ -793,6 +793,11 @@ ol { list-style: none; }
   .note-row .note-text { margin-top: 10px; font-size: 14px; }
 }
 
+/* 소개글 양쪽 정렬: 오른쪽 끝을 가지런히 (마지막 줄은 왼쪽) */
+.desc-ko, .desc-en { text-align: justify; text-align-last: left; }
+.desc-ko { word-break: normal; line-break: strict; }   /* 양쪽 정렬일 때 자간이 벌어지지 않게 한글은 글자 단위로 줄바꿈 */
+.desc-en { hyphens: auto; -webkit-hyphens: auto; }   /* 영문은 긴 단어를 하이픈으로 나눠 간격이 벌어지지 않게 */
+
 @media (min-width: 861px) {
   .detail main {
     display: grid;
