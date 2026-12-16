@@ -91,3 +91,32 @@ document.querySelectorAll('.thumb--voice').forEach((box) => {
   audio.addEventListener('timeupdate', paint);
   audio.addEventListener('loadedmetadata', paint);
 });
+
+// 히어로 Scroll Down: 내리는 만큼 아래로 스윽 내려가 사라짐. 다 사라진 뒤 맨 위로 돌아오면 1초 뒤 다시 스윽 올라옴
+(() => {
+  const cue = document.querySelector('.scroll-cue');
+  if (!cue) return;
+  let gone = false, timer = null;
+  const set = (p) => cue.style.setProperty('--cue-y', (p * 100) + '%');   // 0 = 제자리, 1 = 완전히 아래로
+  const update = () => {
+    const y = window.scrollY;
+    if (gone) {
+      if (y <= 0 && !timer) {
+        timer = setTimeout(() => {
+          cue.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+          set(0);
+          gone = false; timer = null;
+          setTimeout(() => { cue.style.transition = ''; }, 900);
+        }, 1000);
+      } else if (y > 0 && timer) {
+        clearTimeout(timer); timer = null;
+      }
+      return;
+    }
+    const p = Math.min(1, y / (window.innerHeight * 0.25));
+    set(p);
+    if (p === 1) gone = true;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
