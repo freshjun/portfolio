@@ -751,9 +751,7 @@ ol { list-style: none; }
 .meta--side dt, .meta--side dd { line-height: 1.6; }
 
 /* 결과물(Output): 왼쪽 칸 설명 바로 아래 */
-.meta--out { margin-top: calc(28 * var(--u)); }
-.meta--out > div { display: grid; grid-template-columns: calc(92 * var(--u)) 1fr; column-gap: calc(12 * var(--u)); }
-.meta--out dt, .meta--out dd { line-height: 1.6; }
+.meta--out { margin-top: calc(28 * var(--u)); line-height: 1.6; color: var(--black); }   /* 'Web ↗' 만, 왼쪽 정렬 */
 
 /* 설명 박스: 사진 사이, 오른쪽 반 칸 (피그마 Frame 728 — 727×200, #f6f6f6) */
 .note-row .note {
